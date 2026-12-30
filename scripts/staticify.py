@@ -34,6 +34,12 @@ def file_to_url(rel):
     return '/' + unquote(rel)  # wget %-encodes '/' in query strings
 
 
+def drop_account_links(text):
+    """There is no login on the static site: remove account menu items and any list left empty."""
+    text = re.sub(r'[ \t]*<li\b[^>]*>\s*<a href="/user/(?:login|register)"[^>]*>[^<]*</a>\s*</li>[ \t]*\n?', '', text)
+    return re.sub(r'[ \t]*<ul\b[^>]*>\s*</ul>[ \t]*\n?', '', text)
+
+
 def main(src, out):
     src, out = Path(src), Path(out)
     shutil.rmtree(out, ignore_errors=True)
@@ -64,6 +70,7 @@ def main(src, out):
         text = attr.sub(fix, text)
         # Infinite scroll and AJAX views page over POST /views/ajax; make pagers plain links.
         text = text.replace(' data-drupal-views-infinite-scroll-pager', '').replace('js-pager__items', '')
+        text = drop_account_links(text)
         dest = out / target_url(url).lstrip('/') / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text)
@@ -74,4 +81,6 @@ if __name__ == '__main__':
     assert target_url('/?page=1').startswith('/_q/')
     assert file_to_url('index.html?page=1.html') == '/?page=1'
     assert file_to_url('photos.html') == '/photos'
+    assert drop_account_links('<ul>\n<li class="a"><a href="/user/login" x="y">Log in</a></li>\n</ul>') == ''
+    assert drop_account_links('<ul><li><a href="/photos">P</a></li></ul>') == '<ul><li><a href="/photos">P</a></li></ul>'
     main(*sys.argv[1:3])
