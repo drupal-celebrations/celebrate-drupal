@@ -26,7 +26,7 @@
         "drupal/core-composer-scaffold": "^11.2",
         "drupal/core-recipe-unpack": "^11.3",
         "drupal/core-recommended": "^11.2",
-        "drupal/disable_language": "^1.0@RC",
+        "drupal/disable_language": "^2",
         "drupal/entity_browser": "^2.15",
         "drupal/facets": "^3.0",
         "drupal/file_mdm": "^3.2",
@@ -35,7 +35,7 @@
         "drupal/honeypot": "^2.2",
         "drupal/maxlength": "^3.1",
         "drupal/metatag": "^2.2",
-        "drupal/oembed_providers": "^2.2",
+        "drupal/oembed_providers": "^3",
         "drupal/paragraphs": "^1.19",
         "drupal/pathauto": "^1.14",
         "drupal/redirect": "^1.12",
@@ -45,7 +45,8 @@
         "drupal/token": "^1.16",
         "drupal/views_infinite_scroll": "^2.0",
         "drupal/viewsreference": "^2.0@beta",
-        "drush/drush": "^13.7",
+        "drush/drush": "^13.8",
+        "masterminds/html5": "2.15.1 as 2.12.0",
         "platformsh/config-reader": "^3.0",
         "vlucas/phpdotenv": "^5.6"
     },
@@ -61,7 +62,8 @@
             "composer/installers": true,
             "cweagans/composer-patches": true,
             "drupal/core-composer-scaffold": true,
-            "drupal/core-recipe-unpack": true
+            "drupal/core-recipe-unpack": true,
+            "symfony/runtime": true
         },
         "platform": {
             "php": "8.3.99"
